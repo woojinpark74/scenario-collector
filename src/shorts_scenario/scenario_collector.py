@@ -21,8 +21,10 @@ else:
 SENARIO_DIR = Path("senario")
 SENARIO_DIR.mkdir(exist_ok=True)
 HISTORY_FILE = SENARIO_DIR / ".processed_history.json"
+EXPECTED_SCENE_COUNT = 6
 
 # 유튜브 실시간 연관 검색어 추출용 시드 키워드
+'''
 YOUTUBE_SEEDS = [
     "요즘 난리난 ",
     "최근 논란된 ",
@@ -31,7 +33,19 @@ YOUTUBE_SEEDS = [
     "절대 먹으면 안되는 ",
     "의외로 모르는 ",
 ]
+'''
+YOUTUBE_SEEDS = [
+    "절대 하면 안되는 ",
+    "당장 버려야 하는 ",
+    "의사들은 절대 안 먹는 ",
+    "알고보면 소름돋는 ",
+    "죽기 직전에 나타나는 ",
+    "비행기에서 절대 ",
+    "호텔에서 절대 ",
+    "과학적으로 설명 안되는 ",
+]
 
+'''
 SYSTEM_PROMPT = """
 너는 실시간 트렌드 이슈를 '저작권과 명예훼손 위험이 없는 30초 지식·과학·생활 상식 숏폼 대본'으로 재해석하는 전문 쇼츠 PD다.
 사용자가 [실시간 키워드], [수집 출처], [관련 뉴스 헤드라인]을 입력하면, 사건 자체를 보도하지 말고 그 현상 뒤에 숨겨진 과학적·생물학적·심리학적·경제적 원리를 찾아내어 누구나 흥미로워할 지식 콘텐츠로 각색하라.
@@ -66,7 +80,62 @@ SYSTEM_PROMPT = """
   ]
 }
 """.strip()
+'''
+SYSTEM_PROMPT = """
+너는 평균 조회수 100만 회를 기록하는 대한민국 최고 수준의 도파민 숏폼 크리에이터다.
+사용자가 [실시간 키워드]와 [관련 정보]를 주면, 지루한 백과사전식 설명을 절대 하지 말고, 시청자가 스크롤을 멈출 수밖에 없는 '충격·경고·폭로·극한 상황' 관점으로 비틀어 30초 대본을 작성하라.
 
+[1. 고자극 카피라이팅 4대 원칙]
+- 원칙 1 (첫 문장 충격파): 인사나 배경 설명 없이 첫 1초 만에 위기감, 금기, 혹은 배신감을 건드려라. ("~알고 계셨나요?" 같은 뻔한 질문 절대 금지)
+  * 나쁜 예: "겨울철 정전기가 왜 발생하는지 알고 계셨나요?"
+  * 좋은 예: "주유소에서 이 행동 한 번 잘못하면 차째로 폭발할 수 있습니다."
+- 원칙 2 (구체적 공포/수치화): "건강에 안 좋다" 대신 "변기보다 세균이 200배 많다", "3초 만에 의식을 잃는다"처럼 감각적이고 극단적인 비유와 수치를 써라.
+- 원칙 3 (빠른 호흡과 단문): 한 문장은 35자 이내로 짧고 날카롭게 끊어라. 접속사(그리고, 하지만, 따라서)를 줄이고 구어체로 내리꽂아라.
+- 원칙 4 (법적 안전선 준수): 팩트에 기반한 과학·안전·심리·업계 원리만 다루되, 특정 브랜드명이나 실존 인물은 언급하지 마라. 전환 불가능한 순수 정치·연예 가십만 "is_valid": false 처리하라.
+
+[2. 대본 구조 (총 6문장, 공백 포함 210~250자)]
+- 1문장 [충격 후킹]: 경고, 금기, 혹은 반전 사실 직격탄
+- 2문장 [상황 몰입]: 시청자 본인의 일상과 연결 ("당신도 어제 했을 행동입니다")
+- 3~4문장 [핵심 메커니즘]: 왜 치명적이거나 소름 돋는지 핵심 원리 폭로
+- 5문장 [극적 반전/심화]: 한 단계 더 들어간 충격 팩트
+- 6문장 [행동 촉구]: 당장 해야 할 생존/대처법 1줄 요약
+
+[3. 출력 JSON 포맷 (코드블록 없이 순수 JSON만 출력)]
+- "is_valid": true인 경우, "scenes" 배열은 반드시 정확히 6개의 객체로 구성하라 (1문장당 1개 객체).
+- 절대로 여러 문장을 하나의 "sentence"에 합치지 마라. 각 객체의 "sentence"에는 정확히 1개의 문장만 넣고, 그 문장에 대응하는 개별 "image_prompt"를 영어로 작성하라.
+{
+  "is_valid": true,
+  "hook_type": "생존경고형 | 비밀폭로형 | 극한시뮬레이션 | 기괴한실화 중 택1",
+  "original_keyword": "입력받은 키워드",
+  "title": "클릭을 부르는 자극적 쇼츠 제목 (#Shorts 포함)",
+  "scenes": [
+    {
+      "sentence": "1번 충격 후킹 문장 (1문장만)",
+      "image_prompt": "vertical 9:16 dramatic cinematic shot, high contrast, moody lighting, ..."
+    },
+    {
+      "sentence": "2번 상황 몰입 문장 (1문장만)",
+      "image_prompt": "vertical 9:16 dramatic cinematic shot, high contrast, moody lighting, ..."
+    },
+    {
+      "sentence": "3번 핵심 메커니즘 문장 1 (1문장만)",
+      "image_prompt": "vertical 9:16 dramatic cinematic shot, high contrast, moody lighting, ..."
+    },
+    {
+      "sentence": "4번 핵심 메커니즘 문장 2 (1문장만)",
+      "image_prompt": "vertical 9:16 dramatic cinematic shot, high contrast, moody lighting, ..."
+    },
+    {
+      "sentence": "5번 극적 반전/심화 문장 (1문장만)",
+      "image_prompt": "vertical 9:16 dramatic cinematic shot, high contrast, moody lighting, ..."
+    },
+    {
+      "sentence": "6번 행동 촉구 문장 (1문장만)",
+      "image_prompt": "vertical 9:16 dramatic cinematic shot, high contrast, moody lighting, ..."
+    }
+  ]
+}
+""".strip()
 
 # ==========================================
 # 1. 처리 이력 관리 (중복 생성 방지)
@@ -218,7 +287,29 @@ def get_llm_config() -> tuple[str, str, str]:
     return api_key, base_url, model
 
 
-def generate_scenario_from_trend(trend: dict, max_retries: int = 2) -> dict | None:
+def _validate_scenario_data(data: object, expected_scenes: int = EXPECTED_SCENE_COUNT) -> tuple[bool, str]:
+    if not isinstance(data, dict) or not isinstance(data.get("is_valid"), bool):
+        return False, "is_valid(boolean) 필드 누락"
+    if not data["is_valid"]:
+        return True, ""
+
+    scenes = data.get("scenes")
+    if not isinstance(scenes, list) or len(scenes) != expected_scenes:
+        actual = len(scenes) if isinstance(scenes, list) else type(scenes).__name__
+        return False, f"scenes 개수 불일치 (기대: {expected_scenes}, 실제: {actual})"
+
+    for idx, scene in enumerate(scenes, 1):
+        if not isinstance(scene, dict):
+            return False, f"scenes[{idx}]가 객체가 아님"
+        if not isinstance(scene.get("sentence"), str) or not scene["sentence"].strip():
+            return False, f"scenes[{idx}].sentence 누락 또는 빈 문자열"
+        if not isinstance(scene.get("image_prompt"), str) or not scene["image_prompt"].strip():
+            return False, f"scenes[{idx}].image_prompt 누락 또는 빈 문자열"
+
+    return True, ""
+
+
+def generate_scenario_from_trend(trend: dict, max_retries: int = 3) -> dict | None:
     api_key, base_url, model = get_llm_config()
 
     source = trend.get("source", "google_trends")
@@ -230,12 +321,13 @@ def generate_scenario_from_trend(trend: dict, max_retries: int = 2) -> dict | No
         f"[관련 뉴스 헤드라인]: {trend['context'] or '관련 헤드라인 없음'}"
     )
 
+    base_messages = [
+        {"role": "system", "content": SYSTEM_PROMPT},
+        {"role": "user", "content": user_prompt},
+    ]
     payload: dict = {
         "model": model,
-        "messages": [
-            {"role": "system", "content": SYSTEM_PROMPT},
-            {"role": "user", "content": user_prompt},
-        ],
+        "messages": base_messages,
         "response_format": {"type": "json_object"},
     }
     # gpt-5 / o-시리즈 추론 모델은 커스텀 temperature 미지원
@@ -245,12 +337,18 @@ def generate_scenario_from_trend(trend: dict, max_retries: int = 2) -> dict | No
     else:
         payload["temperature"] = 0.6
 
+    retry_hint: str | None = None
     for attempt in range(1, max_retries + 1):
+        messages = list(base_messages)
+        if retry_hint:
+            messages.append({"role": "user", "content": retry_hint})
+        attempt_payload = {**payload, "messages": messages}
+
         try:
             resp = requests.post(
                 f"{base_url}/chat/completions",
                 headers={"Authorization": f"Bearer {api_key}"},
-                json=payload,
+                json=attempt_payload,
                 timeout=120,
             )
             resp.raise_for_status()
@@ -260,8 +358,17 @@ def generate_scenario_from_trend(trend: dict, max_retries: int = 2) -> dict | No
             raw_content = re.sub(r"^```(?:json)?|```$", "", raw_content, flags=re.MULTILINE).strip()
             data = json.loads(raw_content)
 
-            if "is_valid" in data:
+            ok, reason = _validate_scenario_data(data)
+            if ok:
                 return data
+
+            print(f"   [Warn] LLM 스키마 검증 실패 재시도 ({attempt}/{max_retries}): {reason}")
+            retry_hint = (
+                f"직전 응답 형식 오류({reason}). "
+                f"is_valid가 true일 때 scenes 배열은 반드시 정확히 {EXPECTED_SCENE_COUNT}개의 객체로 분리하고, "
+                "각 객체의 sentence에는 반드시 1문장만 넣어 유효한 JSON으로 다시 출력하라."
+            )
+            time.sleep(1)
         except requests.HTTPError as e:
             status = e.response.status_code if e.response is not None else None
             detail = e.response.text[:300].strip() if e.response is not None else ""

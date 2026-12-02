@@ -15,6 +15,8 @@ dependencies = [
 [project.scripts]
 shorts-scenario = "shorts_scenario:main"
 scenario = "shorts_scenario.scenario_collector:run"
+viral_miner = "shorts_scenario.youtube_viral_miner:run"
+viral_remixer = "shorts_scenario.viral_remixer:run"
 
 [build-system]
 requires = ["uv_build>=0.12.12,<0.13.0"]
