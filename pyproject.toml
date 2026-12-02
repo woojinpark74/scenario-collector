@@ -1,5 +1,5 @@
 [project]
-name = "shorts-senario"
+name = "shorts-scenario"
 version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
@@ -13,8 +13,8 @@ dependencies = [
 ]
 
 [project.scripts]
-shorts-senario = "shorts_scenario:main"
-senario = "shorts_scenario.scenario_collector:run"
+shorts-scenario = "shorts_scenario:main"
+scenario = "shorts_scenario.scenario_collector:run"
 
 [build-system]
 requires = ["uv_build>=0.12.12,<0.13.0"]

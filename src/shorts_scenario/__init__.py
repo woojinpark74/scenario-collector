@@ -1,2 +1,2 @@
 def main() -> None:
-    print("Hello from shorts-senario!")
+    print("Hello from shorts-scenario!")

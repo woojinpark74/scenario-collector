@@ -1,4 +1,4 @@
-# shorts-senario
+# shorts-scenario
 
 실시간 Google Trends(대한민국) 급상승 키워드를 수집해 **저작권·명예훼손 위험이 없는 30초 분량의 지식·과학·생활 상식 쇼츠 대본**과 **9:16 세로형 이미지 생성 프롬프트**를 JSON 형태로 자동 생성·저장하는 Python 배치 도구입니다.
 
@@ -24,7 +24,7 @@
 ## 프로젝트 구조
 
 ```text
-shorts-senario/
+shorts-scenario/
 ├── pyproject.toml                       # 프로젝트 메타데이터, 의존성, 빌드 설정 (uv_build)
 ├── uv.lock                              # uv 의존성 락 파일
 ├── .python-version                      # Python 버전 지정 (3.13)
@@ -32,7 +32,7 @@ shorts-senario/
 ├── README.md
 ├── src/
 │   └── shorts_scenario/
-│       ├── __init__.py                  # 패키지 엔트리포인트 (shorts-senario CLI 스캐폴드)
+│       ├── __init__.py                  # 패키지 엔트리포인트 (shorts-scenario CLI 스캐폴드)
 │       └── scenario_collector.py        # 트렌드 수집, LLM 대본 생성, 파일 저장 배치 모듈
 └── senario/                             # 배치 실행 시 자동 생성되는 결과 디렉터리
     ├── .processed_history.json          # 처리 완료 키워드 이력 (최근 500개 유지)
@@ -91,7 +91,7 @@ LLM_MODEL=gpt-4o-mini
 프로젝트 루트에서 아래 명령을 실행하면 Google Trends KR 상위 20개 키워드 중 미처리 항목을 순차 분석하여 유효한 쇼츠 대본 **최대 3개**를 `senario/` 폴더에 저장합니다.
 
 ```bash
-uv run senario
+uv run scenario
 ```
 
 또는 모듈/스크립트 경로로 직접 실행할 수 있습니다.
@@ -110,7 +110,7 @@ Python 코드에서 `run_batch(target_count=...)`를 직접 호출해 목표 생
 uv run python -c "from shorts_scenario.scenario_collector import run_batch; run_batch(target_count=5)"
 ```
 
-> **참고**: `pyproject.toml`에 정의된 `uv run shorts-senario` (`shorts_scenario:main`)는 현재 `"Hello from shorts-senario!"`를 출력하는 초기 스캐폴드 상태입니다. 실제 대본 수집 배치는 `uv run senario` (`shorts_scenario.scenario_collector:run`)를 사용합니다.
+> **참고**: `pyproject.toml`에 정의된 `uv run shorts-scenario` (`shorts_scenario:main`)는 현재 `"Hello from shorts-scenario!"`를 출력하는 초기 스캐폴드 상태입니다. 실제 대본 수집 배치는 `uv run scenario` (`shorts_scenario.scenario_collector:run`)를 사용합니다.
 
 ---
 
@@ -180,7 +180,7 @@ senario/YYYYMMDD_HHMMSS_01_<정제된_키워드>.json
 | `sanitize_filename(text)` | 키워드에서 특수문자·공백을 제거해 안전한 파일명 생성(최대 30자) |
 | `save_scenario_file(scenario, seq)` | `created_at`, `status` 메타데이터를 추가해 `senario/` 디렉터리에 JSON 저장 |
 | `run_batch(target_count=3)` | 트렌드 수집부터 대본 저장까지의 전체 배치 파이프라인 실행 |
-| `run()` | `senario` CLI 스크립트 엔트리포인트 (`run_batch(target_count=3)` 호출) |
+| `run()` | `scenario` CLI 스크립트 엔트리포인트 (`run_batch(target_count=10)` 호출) |
 
 ---
 

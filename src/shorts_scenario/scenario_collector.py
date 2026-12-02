@@ -1,5 +1,6 @@
 import json
 import os
+import random
 import re
 import time
 import xml.etree.ElementTree as ET
@@ -21,9 +22,19 @@ SENARIO_DIR = Path("senario")
 SENARIO_DIR.mkdir(exist_ok=True)
 HISTORY_FILE = SENARIO_DIR / ".processed_history.json"
 
+# 유튜브 실시간 연관 검색어 추출용 시드 키워드
+YOUTUBE_SEEDS = [
+    "요즘 난리난 ",
+    "최근 논란된 ",
+    "알고보면 무서운 ",
+    "과학적으로 밝혀진 ",
+    "절대 먹으면 안되는 ",
+    "의외로 모르는 ",
+]
+
 SYSTEM_PROMPT = """
 너는 실시간 트렌드 이슈를 '저작권과 명예훼손 위험이 없는 30초 지식·과학·생활 상식 숏폼 대본'으로 재해석하는 전문 쇼츠 PD다.
-사용자가 [실시간 키워드]와 [관련 뉴스 헤드라인]을 입력하면, 사건 자체를 보도하지 말고 그 현상 뒤에 숨겨진 과학적·생물학적·심리학적·경제적 원리를 찾아내어 누구나 흥미로워할 지식 콘텐츠로 각색하라.
+사용자가 [실시간 키워드], [수집 출처], [관련 뉴스 헤드라인]을 입력하면, 사건 자체를 보도하지 말고 그 현상 뒤에 숨겨진 과학적·생물학적·심리학적·경제적 원리를 찾아내어 누구나 흥미로워할 지식 콘텐츠로 각색하라.
 
 [1. 안전성 및 저작권 필터링 규칙]
 - 특정 연예인 사생활, 정당·정치적 갈등, 강력 범죄 사건의 구체적 묘사, 특정 기업·제품의 비방 요소는 대본에서 100% 제거하라.
@@ -33,7 +44,7 @@ SYSTEM_PROMPT = """
 [2. 대본 작성 및 후킹 규칙]
 - 분량: 공백 포함 220~260자 내외 (성우가 읽었을 때 25~30초 분량).
 - 구조: 반드시 정확히 5개의 문장으로 구성하라.
-  * 1문장(후킹): 대중이 방금 뉴스에서 본 현상과 연결되는 강렬한 질문이나 반전 상식으로 시작
+  * 1문장(후킹): 대중이 검색하거나 관심 가질 현상과 연결되는 강렬한 질문이나 반전 상식으로 시작
   * 2~4문장(원리 설명): 핵심 과학·생물·생활 원리를 직관적인 비유로 설명
   * 5문장(여운/실용 팁): 일상에서 바로 써먹을 수 있는 대처법이나 놀라운 결론으로 마무리
 - 표기: 지문, 괄호, 이모지, 특수기호, 해시태그 없이 성우가 소리 내어 읽을 순수 한글 문장만 작성하라.
@@ -75,34 +86,113 @@ def save_history(history: set[str]):
 
 
 # ==========================================
-# 2. 트렌드 키워드 수집 (Google Trends KR RSS)
+# 2. 멀티 소스 트렌드 수집 (Google Trends + YouTube Autocomplete)
 # ==========================================
-def fetch_google_trends_kr(limit: int = 15) -> list[dict]:
+def fetch_google_trends_kr(limit: int = 12) -> list[dict]:
     url = "https://trends.google.com/trending/rss?geo=KR"
     headers = {"User-Agent": "Mozilla/5.0 (ShortsScenarioBot/1.0)"}
-    resp = requests.get(url, headers=headers, timeout=10)
-    resp.raise_for_status()
-
-    root = ET.fromstring(resp.content)
-    ns = {"ht": "https://trends.google.com/trending/rss"}
     trends = []
+    try:
+        resp = requests.get(url, headers=headers, timeout=10)
+        resp.raise_for_status()
+        root = ET.fromstring(resp.content)
+        ns = {"ht": "https://trends.google.com/trending/rss"}
 
-    for item in root.findall(".//item")[:limit]:
-        keyword = item.findtext("title", default="").strip()
-        traffic = item.findtext("ht:approx_traffic", default="", namespaces=ns)
-        news_titles = [
-            n.findtext("ht:news_item_title", default="", namespaces=ns)
-            for n in item.findall("ht:news_item", namespaces=ns)
-        ]
-        if keyword:
-            trends.append(
-                {
-                    "keyword": keyword,
-                    "traffic": traffic,
-                    "context": " / ".join(filter(None, news_titles[:3])),
-                }
-            )
+        for item in root.findall(".//item")[:limit]:
+            keyword = item.findtext("title", default="").strip()
+            traffic = item.findtext("ht:approx_traffic", default="", namespaces=ns)
+            news_titles = [
+                n.findtext("ht:news_item_title", default="", namespaces=ns)
+                for n in item.findall("ht:news_item", namespaces=ns)
+            ]
+            if keyword:
+                trends.append(
+                    {
+                        "keyword": keyword,
+                        "source": "google_trends",
+                        "meta": f"트래픽 {traffic}",
+                        "context": " / ".join(filter(None, news_titles[:3])),
+                    }
+                )
+    except Exception as e:
+        print(f"[Warn] Google Trends 수집 실패: {e}")
     return trends
+
+
+def fetch_youtube_autocomplete(seeds: list[str], per_seed_limit: int = 4) -> list[dict]:
+    url = "https://suggestqueries.google.com/complete/search"
+    headers = {"User-Agent": "Mozilla/5.0 (ShortsScenarioBot/1.0)"}
+    results = []
+
+    # 매 실행마다 시드 순서를 섞어 다양성 확보
+    sampled_seeds = random.sample(seeds, k=min(len(seeds), 3))
+    for seed in sampled_seeds:
+        try:
+            params = {"client": "youtube", "ds": "yt", "q": seed, "hl": "ko", "gl": "kr"}
+            resp = requests.get(url, params=params, headers=headers, timeout=5)
+            resp.raise_for_status()
+
+            text = resp.text
+            start = text.find("(") + 1
+            end = text.rfind(")")
+            if start <= 0 or end <= start:
+                continue
+
+            data = json.loads(text[start:end])
+            if not isinstance(data, list) or len(data) < 2 or not isinstance(data[1], list):
+                continue
+            suggestions = [
+                item[0].strip()
+                for item in data[1]
+                if isinstance(item, list) and item and isinstance(item[0], str)
+            ]
+
+            count = 0
+            for kw in suggestions:
+                # 시드 단어 자체와 동일한 결과는 제외
+                if not kw or kw.lower() == seed.strip().lower():
+                    continue
+                results.append(
+                    {
+                        "keyword": kw,
+                        "source": "youtube_autocomplete",
+                        "meta": f"시드: '{seed.strip()}'",
+                        "context": f"유튜브 실시간 검색 추천어 ({seed.strip()} 연관)",
+                    }
+                )
+                count += 1
+                if count >= per_seed_limit:
+                    break
+            time.sleep(0.3)  # 짧은 딜레이로 요청 제한 방지
+        except Exception as e:
+            print(f"[Warn] 유튜브 자동완성 수집 실패 ({seed.strip()}): {e}")
+
+    return results
+
+
+def collect_merged_trends(gt_limit: int = 12, yt_per_seed_limit: int = 4) -> list[dict]:
+    gt_items = fetch_google_trends_kr(limit=gt_limit)
+    yt_items = fetch_youtube_autocomplete(YOUTUBE_SEEDS, per_seed_limit=yt_per_seed_limit)
+
+    merged = []
+    seen_normalized = set()
+
+    # Google Trends와 YouTube 자동완성을 교차 배치해 두 소스가 균형 있게 처리되도록 구성
+    max_len = max(len(gt_items), len(yt_items))
+    interleaved = []
+    for i in range(max_len):
+        if i < len(gt_items):
+            interleaved.append(gt_items[i])
+        if i < len(yt_items):
+            interleaved.append(yt_items[i])
+
+    for item in interleaved:
+        norm_key = re.sub(r"\s+", "", item["keyword"]).lower()
+        if norm_key and norm_key not in seen_normalized:
+            seen_normalized.add(norm_key)
+            merged.append(item)
+
+    return merged
 
 
 # ==========================================
@@ -131,8 +221,12 @@ def get_llm_config() -> tuple[str, str, str]:
 def generate_scenario_from_trend(trend: dict, max_retries: int = 2) -> dict | None:
     api_key, base_url, model = get_llm_config()
 
+    source = trend.get("source", "google_trends")
+    meta = trend.get("meta") or (f"트래픽 {trend['traffic']}" if trend.get("traffic") else "")
+    source_info = f"{source} ({meta})" if meta else source
     user_prompt = (
         f"[실시간 키워드]: {trend['keyword']}\n"
+        f"[수집 출처]: {source_info}\n"
         f"[관련 뉴스 헤드라인]: {trend['context'] or '관련 헤드라인 없음'}"
     )
 
@@ -190,15 +284,18 @@ def sanitize_filename(text: str) -> str:
     return cleaned[:30].strip("_")
 
 
-def save_scenario_file(scenario: dict, seq: int) -> Path:
+def save_scenario_file(scenario: dict, trend: dict, seq: int) -> Path:
     timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
     safe_kw = sanitize_filename(scenario.get("original_keyword", "topic"))
-    filename = f"{timestamp}_{seq:02d}_{safe_kw}.json"
+    src_tag = "GT" if trend["source"] == "google_trends" else "YT"
+    filename = f"{timestamp}_{seq:02d}_{src_tag}_{safe_kw}.json"
     filepath = SENARIO_DIR / filename
 
     payload = {
         "created_at": datetime.now().isoformat(timespec="seconds"),
         "status": "pending",  # 추후 영상 렌더링 완료 시 'rendered'로 상태 변경 활용
+        "source": trend["source"],
+        "source_meta": trend["meta"],
         **scenario,
     }
     filepath.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -208,9 +305,10 @@ def save_scenario_file(scenario: dict, seq: int) -> Path:
 # ==========================================
 # 메인 배치 실행
 # ==========================================
-def run_batch(target_count: int = 3):
-    print("1. 실시간 급상승 트렌드 수집 중...")
-    trends = fetch_google_trends_kr(limit=20)
+def run_batch(target_count: int = 4):
+    print("1. Google Trends + YouTube 자동완성 키워드 수집 중...")
+    trends = collect_merged_trends()
+    print(f"   ▶ 중복 제거 후 총 {len(trends)}개 후보 키워드 확보")
     history = load_history()
 
     saved_count = 0
@@ -222,7 +320,7 @@ def run_batch(target_count: int = 3):
         if kw in history:
             continue
 
-        print(f"\n▶ 키워드 분석 중: '{kw}' (트래픽: {trend['traffic']})")
+        print(f"\n▶ [{trend['source']}] '{kw}' ({trend['meta']}) 분석 중...")
         result = generate_scenario_from_trend(trend)
 
         if not result:
@@ -238,7 +336,7 @@ def run_batch(target_count: int = 3):
             continue
 
         saved_count += 1
-        saved_path = save_scenario_file(result, saved_count)
+        saved_path = save_scenario_file(result, trend, saved_count)
         print(f"   ✔ 저장 완료: {saved_path}")
         print(f"     제목: {result.get('title')}")
         print(f"     각도: {result.get('pivot_angle')}")
@@ -247,8 +345,9 @@ def run_batch(target_count: int = 3):
 
 
 def run():
-    run_batch(target_count=10)
+    run_batch(target_count=5)
+
 
 if __name__ == "__main__":
     # .env 파일의 OPENAI_API_KEY, OPENAI_BASE_URL, LLM_MODEL 설정을 사용합니다.
-    run_batch(target_count=3)
+    run_batch(target_count=4)
