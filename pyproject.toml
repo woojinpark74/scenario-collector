@@ -13,9 +13,12 @@ dependencies = [
 ]
 
 [project.scripts]
-shorts-senario = "shorts_senario:main"
-senario = "shorts_senario.scenario_collector:run"
+shorts-senario = "shorts_scenario:main"
+senario = "shorts_scenario.scenario_collector:run"
 
 [build-system]
 requires = ["uv_build>=0.12.12,<0.13.0"]
 build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "shorts_scenario"

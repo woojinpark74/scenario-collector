@@ -31,7 +31,7 @@ shorts-senario/
 ├── .env                                 # LLM API 환경 변수 (Git 추적 제외)
 ├── README.md
 ├── src/
-│   └── shorts_senario/
+│   └── shorts_scenario/
 │       ├── __init__.py                  # 패키지 엔트리포인트 (shorts-senario CLI 스캐폴드)
 │       └── scenario_collector.py        # 트렌드 수집, LLM 대본 생성, 파일 저장 배치 모듈
 └── senario/                             # 배치 실행 시 자동 생성되는 결과 디렉터리
@@ -97,9 +97,9 @@ uv run senario
 또는 모듈/스크립트 경로로 직접 실행할 수 있습니다.
 
 ```bash
-uv run python -m shorts_senario.scenario_collector
+uv run python -m shorts_scenario.scenario_collector
 # 또는
-uv run python src/shorts_senario/scenario_collector.py
+uv run python src/shorts_scenario/scenario_collector.py
 ```
 
 ### 생성 개수 변경
@@ -107,10 +107,10 @@ uv run python src/shorts_senario/scenario_collector.py
 Python 코드에서 `run_batch(target_count=...)`를 직접 호출해 목표 생성 개수를 조정할 수 있습니다.
 
 ```bash
-uv run python -c "from shorts_senario.scenario_collector import run_batch; run_batch(target_count=5)"
+uv run python -c "from shorts_scenario.scenario_collector import run_batch; run_batch(target_count=5)"
 ```
 
-> **참고**: `pyproject.toml`에 정의된 `uv run shorts-senario` (`shorts_senario:main`)는 현재 `"Hello from shorts-senario!"`를 출력하는 초기 스캐폴드 상태입니다. 실제 대본 수집 배치는 `uv run senario` (`shorts_senario.scenario_collector:run`)를 사용합니다.
+> **참고**: `pyproject.toml`에 정의된 `uv run shorts-senario` (`shorts_scenario:main`)는 현재 `"Hello from shorts-senario!"`를 출력하는 초기 스캐폴드 상태입니다. 실제 대본 수집 배치는 `uv run senario` (`shorts_scenario.scenario_collector:run`)를 사용합니다.
 
 ---
 
