@@ -1,0 +1,30 @@
+{
+  "created_at": "2026-12-02T12:01:41",
+  "status": "pending",
+  "is_valid": true,
+  "original_keyword": "위장 결혼",
+  "pivot_angle": "결혼을 법적 신분·권리를 얻기 위한 수단으로 이용하는 심리·법적·경제적 메커니즘",
+  "title": "전쟁·징집을 피하려는 결혼, 이것이 위험한 이유 #Shorts",
+  "scenes": [
+    {
+      "sentence": "전쟁이나 징집을 피하려 결혼 신고가 늘어난다는 소식, 결혼이 진짜 피난처가 될까?",
+      "image_prompt": "vertical 9:16 cinematic photography, empty city street at dusk with scattered official papers blowing in the wind, dramatic lighting, no people, high detail"
+    },
+    {
+      "sentence": "결혼은 법과 행정에서 주민등록·거주·가족 권리를 부여하는 열쇠처럼 작동해 특정 혜택이나 면제를 얻을 수 있다.",
+      "image_prompt": "vertical 9:16 cinematic photography, close-up of a vintage key resting on a stack of legal documents and a small house model, shallow depth of field, moody tones"
+    },
+    {
+      "sentence": "사람들은 위험 회피와 비용 절감을 위해 단기적 이득을 좇는데 이는 사회적 신뢰와 제도의 규칙을 뒤흔드는 인센티브를 만든다.",
+      "image_prompt": "vertical 9:16 cinematic photography, abstract maze sculpture with coins scattered around and a faint map underneath, cinematic contrast, no people"
+    },
+    {
+      "sentence": "하지만 위장 결혼은 사기 혐의, 이민·가족 법적 문제, 관계 붕괴 같은 큰 리스크를 동반하며 단기 이득이 장기 손실로 바뀔 수 있다.",
+      "image_prompt": "vertical 9:16 cinematic photography, torn marriage certificate on a dark table beside a rubber stamp and a closed legal binder, dramatic side lighting"
+    },
+    {
+      "sentence": "실제 고민이라면 변호사·영사 도움이나 합법적 대피 경로를 먼저 확인하고 감정적·법적 대가를 충분히 따져보는 것이 안전하다.",
+      "image_prompt": "vertical 9:16 cinematic photography, passport and plane ticket next to a legal consultation folder on a wooden desk, warm cinematic light, no people"
+    }
+  ]
+}

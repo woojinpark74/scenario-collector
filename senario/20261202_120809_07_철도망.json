@@ -1,0 +1,30 @@
+{
+  "created_at": "2026-12-02T12:08:09",
+  "status": "pending",
+  "is_valid": true,
+  "original_keyword": "철도망",
+  "pivot_angle": "철도 선로 확충이 도시 이동성, 병목 완화, 네트워크 효과와 수요 전환을 만드는 원리",
+  "title": "선로 하나가 도시를 바꾼다, 철도망 확충의 숨은 원리 #Shorts",
+  "scenes": [
+    {
+      "sentence": "철도에 큰 돈을 쓴다는데, 선로 한 줄이 어떻게 도시의 이동을 바꾸는지 궁금하죠?",
+      "image_prompt": "vertical 9:16 cinematic photography, aerial view of converging railway tracks at dusk, empty modern city skyline in background, warm tones, shallow depth of field, dramatic lighting"
+    },
+    {
+      "sentence": "선로는 도로 차선처럼 용량이 있어 병목이 생기면 전체 흐름이 느려집니다.",
+      "image_prompt": "vertical 9:16 cinematic photography, close up of train tracks merging into a bottleneck, motion blur suggesting congestion, cool color palette, high contrast"
+    },
+    {
+      "sentence": "새 선로는 차선 하나를 더한 것처럼 운행 빈도와 회피 여력을 동시에 늘립니다.",
+      "image_prompt": "vertical 9:16 cinematic photography, dynamic view of parallel railway lines with one new gleaming track, sunrise light casting long shadows, cinematic depth"
+    },
+    {
+      "sentence": "환승과 공항 연결 개선은 이용자의 선택을 바꿔 자동차 수요를 줄이는 효과를 냅니다.",
+      "image_prompt": "vertical 9:16 cinematic photography, modern transit hub concept with stylized lines connecting to an abstract airport symbol, muted tones, futuristic feel"
+    },
+    {
+      "sentence": "팁: 주요 환승역과 혼잡 시간을 피해 이동 계획을 세우면 공사 전후 체감 속도 개선을 먼저 누릴 수 있습니다.",
+      "image_prompt": "vertical 9:16 cinematic photography, minimalistic city map with highlighted transit routes and time-of-day indicators, soft lighting, clean graphic aesthetic"
+    }
+  ]
+}

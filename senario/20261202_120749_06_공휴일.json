@@ -1,0 +1,30 @@
+{
+  "created_at": "2026-12-02T12:07:49",
+  "status": "pending",
+  "is_valid": true,
+  "original_keyword": "공휴일",
+  "pivot_angle": "공휴일·대체공휴일이 노동시간, 집중력, 소비와 생산에 미치는 효과와 개인이 연휴를 효율적으로 쓰는 방법",
+  "title": "공휴일이 진짜 행복을 줄까? 연휴를 똑똑하게 사용하는 법 #Shorts",
+  "scenes": [
+    {
+      "sentence": "공휴일이 늘어나면 정말 삶이 더 나아질까, 아니면 손해일까?",
+      "image_prompt": "vertical 9:16 cinematic photography, empty city street at dawn with soft light, scattered paper calendars on a bench, moody atmospheric tones, shallow depth of field"
+    },
+    {
+      "sentence": "연휴가 길어지는 이유는 근로시간 규정과 행정 보정, 경제적 효율을 맞추려는 제도적 설계 때문이다.",
+      "image_prompt": "vertical 9:16 cinematic photography, close up of a paper calendar page being flipped, warm lighting, minimalist desk, high contrast"
+    },
+    {
+      "sentence": "짧은 휴식은 집중력을 재충전하는 배터리 충전과 같고, 긴 휴식은 경제 활동의 스위치를 잠시 꺼버린다.",
+      "image_prompt": "vertical 9:16 cinematic photography, stylized glowing battery icon on a textured background, cinematic lighting, conceptual still life"
+    },
+    {
+      "sentence": "기업과 소비는 재배치되어 여행과 외식이 폭증하는 반면 연속 생산 분야는 조정 비용이 생긴다.",
+      "image_prompt": "vertical 9:16 cinematic photography, empty factory floor with assembly line lights off, distant conveyor belts, cool color grading"
+    },
+    {
+      "sentence": "그래서 개인은 연휴 전후에 일정을 분산하고 꼭 필요한 업무를 앞당기면 휴식의 효율을 최대화할 수 있다.",
+      "image_prompt": "vertical 9:16 cinematic photography, neat planner and pen on wooden table with a cup of tea, soft morning light, inviting warm tones"
+    }
+  ]
+}

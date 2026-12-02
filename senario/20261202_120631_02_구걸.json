@@ -1,0 +1,30 @@
+{
+  "created_at": "2026-12-02T12:06:31",
+  "status": "pending",
+  "is_valid": true,
+  "original_keyword": "구걸",
+  "pivot_angle": "구걸을 범죄·가십으로 보기보다 경제적 선택, 사회적 압력, 심리적 신호로 해석하는 사회·심리·경제 관점",
+  "title": "거리의 손짓, 왜 누군가는 구걸을 할까? #Shorts",
+  "scenes": [
+    {
+      "sentence": "길거리에서 손을 내미는 사람을 보면 공감보다 왜 저렇게 하나라는 의문이 들지 않나요?",
+      "image_prompt": "vertical 9:16 cinematic photography, anonymous outstretched hand in foreground, blurred urban street background at dusk, moody lighting, shallow depth of field"
+    },
+    {
+      "sentence": "사실 구걸은 단순한 빈곤 표시가 아니라 수입과 위험을 저울질하는 비공식 노동의 한 형태입니다.",
+      "image_prompt": "vertical 9:16 cinematic photography, empty city sidewalk with scattered coins, muted colors, atmospheric evening light, cinematic composition"
+    },
+    {
+      "sentence": "일부는 개인적 선택이 아니라 가족이나 조직의 생계 전략이나 강압 때문에 거리를 선택하기도 합니다.",
+      "image_prompt": "vertical 9:16 cinematic photography, silhouette of multiple figures in distance on a street corner, long shadows, dramatic contrast"
+    },
+    {
+      "sentence": "또한 지나가는 사람들의 시선과 동정은 공감 신호를 통해 즉각적인 반응을 유도하므로 표정이나 문구로 결과가 달라집니다.",
+      "image_prompt": "vertical 9:16 cinematic photography, close-up of handwritten cardboard sign on pavement, soft natural light, shallow focus"
+    },
+    {
+      "sentence": "거리를 지나칠 때는 즉석 기부 대신 지역 복지기관에 연결하거나 음식·정보 제공처럼 구조적 도움을 고민해보세요.",
+      "image_prompt": "vertical 9:16 cinematic photography, community help center entrance at golden hour, warm tones, hopeful atmosphere"
+    }
+  ]
+}

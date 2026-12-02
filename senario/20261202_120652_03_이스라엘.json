@@ -1,0 +1,30 @@
+{
+  "created_at": "2026-12-02T12:06:52",
+  "status": "pending",
+  "is_valid": true,
+  "original_keyword": "이스라엘",
+  "pivot_angle": "연립정부의 불안정성을 생태계와 역학으로 설명하여 정치 변화의 일반 원리로 전환",
+  "title": "연립정부가 금세 흔들리는 이유는? #Shorts",
+  "scenes": [
+    {
+      "sentence": "언론에서 지도자 교체 소식을 접할 때 드는 질문, 왜 특히 연립정부는 생각보다 쉽게 흔들릴까?",
+      "image_prompt": "vertical 9:16 cinematic photography, abstract political concept, empty parliament chamber blurred, dramatic lighting, wide depth of field, cinematic color grading"
+    },
+    {
+      "sentence": "연립정부는 서로 다른 종들이 같은 숲 한가운데서 영역을 나눠 사는 생태계와 비슷해, 균형으로 공존한다.",
+      "image_prompt": "vertical 9:16 cinematic photography, forest ecosystem metaphor, diverse trees and plants interlocking roots, soft morning light, high detail"
+    },
+    {
+      "sentence": "정책 우선순위나 이익배분의 작은 차이가 마치 먹이사슬의 미세한 균열처럼 전체 균형을 재편한다.",
+      "image_prompt": "vertical 9:16 cinematic photography, closeup of delicate web or interconnected branches, subtle movement, moody tones"
+    },
+    {
+      "sentence": "의석수와 협상, 양보의 분배가 곧 힘의 지표라 한 부분이 움직이면 연쇄적으로 불안이 확산된다.",
+      "image_prompt": "vertical 9:16 cinematic photography, dominoes or balancing stones in motion, shallow focus, cinematic contrast"
+    },
+    {
+      "sentence": "일상에선 핵심 정책과 숫자, 즉 어떤 약속을 위해 몇 표가 필요한지만 보면 실제 변화 가능성을 빠르게 예측할 수 있다.",
+      "image_prompt": "vertical 9:16 cinematic photography, closeup of hands counting papers and simple charts, warm light, cinematic mood"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "created_at": "2026-12-02T12:07:31",
+  "status": "pending",
+  "is_valid": true,
+  "original_keyword": "한국전력공사",
+  "pivot_angle": "공공기관의 지역 기여가 지역 안전성과 회복력을 키우는 경제적·사회적 메커니즘",
+  "title": "전력회사의 지역 기여, 단순한 선심일까? #Shorts",
+  "scenes": [
+    {
+      "sentence": "전력회사나 공공기관의 지역 기여, 단순한 선심일까?",
+      "image_prompt": "vertical 9:16 cinematic photography, aerial view of a small town at dusk with glowing streetlights and a distant power substation, warm tones, cinematic depth of field"
+    },
+    {
+      "sentence": "공공서비스는 공공재라 한 곳의 안정이 주변을 지켜주는 네트워크 효과를 낸다.",
+      "image_prompt": "vertical 9:16 cinematic photography, close-up of interconnected illustrated nodes overlaid on a map of neighborhoods, soft lighting, modern infographic aesthetic"
+    },
+    {
+      "sentence": "지역 지원은 신뢰라는 무형자본을 쌓아 위기 때 정보와 협력을 빠르게 연결시킨다.",
+      "image_prompt": "vertical 9:16 cinematic photography, hands of diverse community members passing a paper map and radio, warm natural light, documentary style"
+    },
+    {
+      "sentence": "이런 투자들은 단기 비용보다 재난·경제 충격을 완화하는 장기적 효용이 크다.",
+      "image_prompt": "vertical 9:16 cinematic photography, time-lapse montage of a town recovering after a storm with repair crews and community volunteers, cinematic contrast"
+    },
+    {
+      "sentence": "실생활 팁은 지역 프로그램을 확인해 비상연락망을 정리해 두는 것만으로도 안전을 높이는 것이다.",
+      "image_prompt": "vertical 9:16 cinematic photography, person at a kitchen table organizing a contact list and emergency kit, morning light, intimate realistic scene"
+    }
+  ]
+}

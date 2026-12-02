@@ -1,0 +1,30 @@
+{
+  "created_at": "2026-12-02T12:02:01",
+  "status": "pending",
+  "is_valid": true,
+  "original_keyword": "오유진",
+  "pivot_angle": "경력 공백 후 재도약을 가능하게 하는 뇌의 가소성, 휴식의 회복효과, 경험 기반 전략의 보완 원리",
+  "title": "공백 끝에 다시 정상에 선 비결은? #Shorts",
+  "scenes": [
+    {
+      "sentence": "오랜 공백 끝에 다시 정상에 선 모습을 보며 왜 어떤 이들은 긴 휴식 후에도 더 강해질까?",
+      "image_prompt": "vertical 9:16 cinematic photography, empty game room with a lone board on a table, soft dramatic lighting, shallow depth of field, moody cinematic color grading"
+    },
+    {
+      "sentence": "뇌는 반복을 통해 기술을 자동화하는데 과도한 연습은 고착을 낳고 휴식은 그 경직을 풀어 새로운 전략을 받아들이게 한다.",
+      "image_prompt": "vertical 9:16 cinematic photography, closeup of hands arranging wooden tiles on a board, low warm light, cinematic contrast, no people visible"
+    },
+    {
+      "sentence": "심리는 실패와 성과를 동일시하지 않게 거리를 두면 회복돼 리스크를 감수할 용기와 집중을 다시 확보한다.",
+      "image_prompt": "vertical 9:16 cinematic photography, sunrise through a window onto a desk with a notebook and a steaming cup, serene atmosphere, cinematic tone"
+    },
+    {
+      "sentence": "게다가 경험은 체력이나 속도의 감소를 전략적 판단으로 보완해 예측과 반응의 질을 높여준다.",
+      "image_prompt": "vertical 9:16 cinematic photography, abstract graphic of neural pathways glowing over a faded strategy board, cinematic blue and gold tones"
+    },
+    {
+      "sentence": "실전 팁은 짧은 고강도 연습과 계획된 휴식, 실패를 기록해 객관화하는 복기 루틴을 꾸준히 지키는 것이다.",
+      "image_prompt": "vertical 9:16 cinematic photography, minimalist training corner with a clock, notebook, and a small lamp casting warm light, cinematic framing"
+    }
+  ]
+}

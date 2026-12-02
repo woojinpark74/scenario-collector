@@ -1,0 +1,30 @@
+{
+  "created_at": "2026-12-02T12:01:27",
+  "status": "pending",
+  "is_valid": true,
+  "original_keyword": "xrp",
+  "pivot_angle": "암호화폐 가격 변동의 원인: 유동성, 대형 보유자(고래)와 자동매매가 만드는 급등락 메커니즘",
+  "title": "코인 차트가 갑자기 반등한 진짜 이유는? #Shorts",
+  "scenes": [
+    {
+      "sentence": "코인 차트가 갑자기 반등하면 단순한 뉴스가 원인일까요, 보이지 않는 자금 흐름일까요?",
+      "image_prompt": "vertical 9:16 cinematic photography, abstract financial chart lines glowing against a dark background, subtle motion blur, moody lighting, no people, high contrast"
+    },
+    {
+      "sentence": "가격은 거래소의 매수·매도 주문이 만든 파도로 얕은 유동성에선 작은 주문으로도 큰 흔들림이 납니다",
+      "image_prompt": "vertical 9:16 cinematic photography, stylized waves made of tiny order book entries and numbers, cool tones, dramatic lighting, no people"
+    },
+    {
+      "sentence": "큰 보유자의 매도는 물빠짐처럼 보여도 유동성 소용돌이를 만들어 이후 급등락을 촉발할 수 있습니다",
+      "image_prompt": "vertical 9:16 cinematic photography, powerful whirlpool formed from flowing digital tokens and data streams, cinematic depth, dark teal color palette"
+    },
+    {
+      "sentence": "자동매매와 연동 알고리즘은 작은 충격을 증폭해 변동성을 단기간에 키웁니다",
+      "image_prompt": "vertical 9:16 cinematic photography, abstract gears and circuit patterns amplifying soundwave-like charts, neon highlights, futuristic atmosphere"
+    },
+    {
+      "sentence": "그래서 분할 매수·명확한 손절과 호가창 관찰로 큰 자금 흐름에 대비하세요",
+      "image_prompt": "vertical 9:16 cinematic photography, calm desk scene with a phone showing an order book, soft warm light, minimalist composition, no people"
+    }
+  ]
+}

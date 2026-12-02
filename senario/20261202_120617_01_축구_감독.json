@@ -1,0 +1,30 @@
+{
+  "created_at": "2026-12-02T12:06:17",
+  "status": "pending",
+  "is_valid": true,
+  "original_keyword": "축구 감독",
+  "pivot_angle": "경기 결과 뒤의 지도자 영향력과 스트레스·의사결정의 심리학",
+  "title": "감독 한마디로 승패가 갈릴까? 지도자 심리의 진실 #Shorts",
+  "scenes": [
+    {
+      "sentence": "경기 뒤에 감독 탓이 나오면 진짜 궁금한 건 감독 한 사람의 결정으로 승패가 갈리는 걸까.",
+      "image_prompt": "vertical 9:16 cinematic photography, empty modern football stadium under twilight, dramatic lighting, wide angle, no people, atmospheric"
+    },
+    {
+      "sentence": "감독의 선택은 오케스트라의 지휘자처럼 팀 전체의 리듬을 바꾸지만 선수들의 반응 속도와 자신감이 함께 따라야 소리가 완성된다.",
+      "image_prompt": "vertical 9:16 cinematic photography, conductor silhouette metaphor with blurred orchestra chairs, warm tones, cinematic depth, no people"
+    },
+    {
+      "sentence": "특히 청소년 경기에서는 불안이 전염되어 한 명의 실수가 도미노처럼 번지는데 이것이 흔히 '전술 실패'로 보이는 실제 원인이다.",
+      "image_prompt": "vertical 9:16 cinematic photography, closeup of falling dominoes in shallow focus, moody lighting, cinematic"
+    },
+    {
+      "sentence": "또한 경기 중 정보 과부하로 감독의 지시가 해석되기 어려워지니 단순하고 반복된 신호가 오히려 경기 흐름을 되찾게 만든다.",
+      "image_prompt": "vertical 9:16 cinematic photography, abstract visual of tangled wires and a single clear cable glowing, high contrast, cinematic"
+    },
+    {
+      "sentence": "실전 팁은 경기 전 짧은 루틴과 명확한 손동작 한두 개를 연습해 불안할 때도 자동으로 작동하게 만드는 것이다.",
+      "image_prompt": "vertical 9:16 cinematic photography, hands practicing simple signal gestures on a training pitch at dusk, shallow depth, cinematic"
+    }
+  ]
+}

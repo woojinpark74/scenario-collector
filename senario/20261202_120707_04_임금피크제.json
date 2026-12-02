@@ -1,0 +1,30 @@
+{
+  "created_at": "2026-12-02T12:07:07",
+  "status": "pending",
+  "is_valid": true,
+  "original_keyword": "임금피크제",
+  "pivot_angle": "임금피크의 경제·행동 원리와 실무적 대응법",
+  "title": "임금피크, 고용을 지키는 장치일까? 핵심 원리와 실무팁 #Shorts",
+  "scenes": [
+    {
+      "sentence": "나이 들수록 임금을 줄이는 임금피크, 고용을 지키는 전략일까?",
+      "image_prompt": "vertical 9:16 cinematic photography, empty modern office corridor with soft morning light, subtle reflection on glass, sense of workplace change, neutral tones"
+    },
+    {
+      "sentence": "기업은 임금 상한을 통해 인건비를 평준화해 신규채용 예산을 만든다.",
+      "image_prompt": "vertical 9:16 cinematic photography, close-up of financial chart on laptop screen and blurred office background, warm color grading, focused on numbers and graphs"
+    },
+    {
+      "sentence": "노동자는 경력 대비 생산성 곡선과 보수곡선이 어긋나는 점을 이해해야 한다.",
+      "image_prompt": "vertical 9:16 cinematic photography, stylized infographic overlay of two curves on dark textured background, clean lines and minimal design"
+    },
+    {
+      "sentence": "재교육과 탄력근무가 병행되면 임금조정이 실질적 고용유지로 연결된다.",
+      "image_prompt": "vertical 9:16 cinematic photography, training session in progress with blurred participants and instructor at whiteboard, soft natural lighting"
+    },
+    {
+      "sentence": "실무 팁은 임금피크 합의에 교육·근무시간·퇴직옵션을 함께 명시하는 것이다.",
+      "image_prompt": "vertical 9:16 cinematic photography, close-up of hands signing a contract on wooden desk with pen and neat folder, cinematic shallow depth of field"
+    }
+  ]
+}
